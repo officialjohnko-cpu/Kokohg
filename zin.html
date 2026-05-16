@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safe Space for Zin Myo Khaing</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Pyidaungsu:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #8b5cf6;
+            --accent: #ec4899;
+            --soft-pink: #fff1f2;
+            --glass: rgba(255, 255, 255, 0.85);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: linear-gradient(-45deg, #fce7f3, #f5f3ff, #e0e7ff, #fafaf9);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            font-family: 'Outfit', 'Pyidaungsu', sans-serif;
+            color: #4b5563;
+            display: flex; justify-content: center; padding: 25px 15px; min-height: 100vh;
+        }
+
+        @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+        .container { width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 20px; }
+
+        .card {
+            background: var(--glass); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            border-radius: 30px; padding: 25px; box-shadow: 0 10px 40px rgba(236, 72, 153, 0.1);
+            border: 1px solid rgba(255,255,255,0.8); text-align: center;
+        }
+
+        .avatar { width: 85px; height: 85px; background: white; border-radius: 30px; margin: 0 auto 15px; display: flex; align-items: center; justify-content: center; font-size: 40px; box-shadow: 0 8px 20px rgba(0,0,0,0.05); animation: float 3s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+        .name-tag { font-size: 24px; font-weight: 800; color: var(--accent); margin-bottom: 5px; }
+
+        .mood-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 20px 0; }
+        .mood-btn { background: white; border: none; padding: 12px; border-radius: 15px; cursor: pointer; font-weight: 600; transition: 0.3s; box-shadow: 0 2px 5px rgba(0,0,0,0.02); }
+        .mood-btn:hover { background: var(--accent); color: white; transform: scale(1.05); }
+
+        .btn { background: var(--accent); color: white; border: none; padding: 15px; width: 100%; border-radius: 20px; font-weight: 800; cursor: pointer; margin-top: 10px; font-family: inherit; box-shadow: 0 8px 20px rgba(236, 72, 153, 0.2); transition: 0.3s; }
+        .btn:active { transform: scale(0.98); }
+
+        .orb { width: 90px; height: 90px; background: rgba(139, 92, 246, 0.1); border-radius: 50%; margin: 15px auto; display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--primary); animation: breathe 4s infinite ease-in-out; }
+        @keyframes breathe { 0%, 100% { transform: scale(0.85); opacity: 0.6; } 50% { transform: scale(1.15); opacity: 1; box-shadow: 0 0 30px rgba(139, 92, 246, 0.3); } }
+
+        .private-zone { border: 2px solid #fecdd3; background: #fff1f2; }
+        .input-style { padding: 12px; border-radius: 12px; border: 1px solid #ddd; width: 100%; margin-bottom: 10px; text-align: center; outline: none; }
+
+        #overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 20px; }
+        .popup { background: white; padding: 30px; border-radius: 35px; text-align: center; width: 100%; max-width: 350px; position: relative; animation: popUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        @keyframes popUp { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        .audio-toggle { position: fixed; bottom: 20px; right: 20px; width: 55px; height: 55px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 10px 20px rgba(0,0,0,0.1); z-index: 100; font-size: 24px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Header -->
+    <div class="card">
+        <div class="avatar">🧸</div>
+        <h1 class="name-tag">Zin Myo Khaing</h1>
+        <p style="font-size: 14px; opacity: 0.8; margin-top: 5px;">မင်းရဲ့ စိတ်ညစ်စရာတွေကို ဒီမှာ ခဏထားခဲ့ပါနော်။</p>
+        
+        <div class="mood-grid">
+            <button class="mood-btn" onclick="comfort('😢')">ဝမ်းနည်းတယ်</button>
+            <button class="mood-btn" onclick="comfort('😫')">ပင်ပန်းတယ်</button>
+            <button class="mood-btn" onclick="comfort('🥺')">အားငယ်တယ်</button>
+            <button class="mood-btn" onclick="comfort('🤯')">စိတ်ရှုပ်တယ်</button>
+        </div>
+        <p id="comfort-text" style="font-weight: 700; color: var(--accent); min-height: 40px; font-size: 15px; padding: 0 10px;"></p>
+    </div>
+
+    <!-- Private Connection Section -->
+    <div class="card private-zone">
+        <div style="font-size: 30px;">💌</div>
+        <h3 style="color: var(--accent); margin-bottom: 15px;">ငါတို့နှစ်ယောက်ရဲ့ သီးသန့်နေရာ</h3>
+        
+        <div id="lock-screen">
+            <p style="font-size: 13px; margin-bottom: 10px;">ငါရေးထားတဲ့ လျှို့ဝှက်စာကို ဖတ်ဖို့ Password ရိုက်ပါ</p>
+            <input type="password" id="passInput" class="input-style" placeholder="Password...">
+            <button class="btn" onclick="openSecret()">စာဖတ်မယ် 🔓</button>
+        </div>
+
+        <hr style="margin: 20px 0; border: 0; border-top: 1px solid #fecdd3;">
+        
+        <p style="font-size: 13px; margin-bottom: 10px;">Zin Myo Khaing... တစ်ခုခုပြောချင်ရင် ငါ့ဆီ တိုက်ရိုက်စာပို့ပါ</p>
+        <button class="btn" onclick="chatMe()" style="background: #3b82f6; box-shadow: 0 8px 20px rgba(59, 130, 246, 0.2);">ငါ့ကို စာပို့မယ် 💬</button>
+    </div>
+
+    <!-- Calm Area -->
+    <div class="card">
+        <p style="font-size: 12px; font-weight: 800; color: #9ca3af; letter-spacing: 1px;">BREATHING SPACE</p>
+        <div class="orb" id="orbText">ရှူသွင်း</div>
+        <p style="font-size: 14px; font-weight: 600; color: var(--primary);">အလင်းလုံးလေးရဲ့ စည်းချက်အတိုင်း အသက်ရှူပါ</p>
+    </div>
+
+    <!-- Release Trash Section -->
+    <div class="card">
+        <p style="font-weight: 800; margin-bottom: 15px;">ရင်ထဲက မွန်းကြပ်မှုတွေကို ရေးချပြီး ဖျောက်လိုက်ပါ</p>
+        <textarea id="journal" rows="4" class="input-style" style="text-align: left; background: #fff; resize: none;" placeholder="ဒီမှာ ရေးချလိုက်ပါ..."></textarea>
+        <button class="btn" onclick="release()" style="background: #4b5563; box-shadow: 0 8px 20px rgba(0,0,0,0.1);">လွှင့်ပစ်လိုက်ပြီ 🍃</button>
+    </div>
+
+    <p style="text-align: center; font-size: 12px; color: #9ca3af; margin-bottom: 30px;">Created with Love for Zin Myo Khaing</p>
+</div>
+
+<!-- Modal -->
+<div id="overlay" onclick="closePop()">
+    <div class="popup" id="popBody"></div>
+</div>
+
+<!-- Audio Background -->
+<div class="audio-toggle" onclick="togglePlay()">🎵</div>
+<audio id="bgm" loop src="https://assets.mixkit.co/music/preview/mixkit-soft-rain-ambient-background-3043.mp3"></audio>
+
+<script>
+    // 1. Comfort Phrases
+    function comfort(emo) {
+        const msgs = {
+            '😢': 'Zin Myo Khaing... မျက်ရည်တွေ သုတ်လိုက်ပါတော့နော်။ မင်းဘေးမှာ ငါအမြဲရှိတယ်။',
+            '😫': 'ဒီနေ့ အရမ်းပင်ပန်းသွားပြီလား? မျက်လုံးလေး ခဏမှိတ်ပြီး အနားယူလိုက်ပါဦး။',
+            '🥺': 'မင်းက ငါ့အတွက် အဖိုးတန်ဆုံး မိန်းကလေးပါ။ ဘယ်တော့မှ အားမငယ်ပါနဲ့။',
+            '🤯': 'စိတ်မရှုပ်နဲ့တော့နော်... အကုန်လုံး ငါ့ကိုပြောပြပါ။ ငါ နားထောင်ပေးမယ်။'
+        };
+        document.getElementById('comfort-text').innerText = msgs[emo];
+    }
+
+    // 2. Secret Letter (Password is: 1234)
+    function openSecret() {
+        const pass = document.getElementById('passInput').value;
+        if(pass === "1234") {
+            const pop = document.getElementById('popBody');
+            pop.innerHTML = `
+                <h3 style="color:var(--accent)">Zin Myo Khaing အတွက် စာတို 💌</h3>
+                <div style="text-align: left; margin-top: 20px; line-height: 1.8; font-size: 14px; color: #4b5563;">
+                    "မင်း ဒီစာကို ဖတ်နေရပြီဆိုတော့ ငါ့ကို ယုံကြည်လို့ပေါ့။ <br><br>
+                    မင်း စိတ်ညစ်နေတဲ့အချိန်တိုင်း ငါ မင်းနားမှာ အမြဲရှိနေချင်တယ်။ 
+                    မင်းဟာ ငါ့ဘဝရဲ့ အလှပဆုံး အပြုံးကို ပိုင်ဆိုင်ထားတဲ့သူမို့ 
+                    ဒီအပြုံးလေးတွေ မပျောက်သွားအောင် ငါ အစွမ်းကုန် ကြိုးစားပေးပါ့မယ်။ <br><br>
+                    မင်းကို အရမ်းဂရုစိုက်တယ်နော် Zin Myo Khaing... အမြဲတမ်းပဲ။"
+                </div>
+                <button class="btn" style="margin-top:20px" onclick="closePop()">ပိတ်မယ်</button>
+            `;
+            document.getElementById('overlay').style.display = 'flex';
+        } else {
+            alert("Password မှားနေတယ်နော်... ❤️");
+        }
+    }
+
+    // 3. Messenger Redirect
+    function chatMe() {
+        window.location.href = "https://m.me/61587990347782"; 
+    }
+
+    // 4. Utilities
+    function closePop() { document.getElementById('overlay').style.display = 'none'; }
+
+    setInterval(() => {
+        const o = document.getElementById('orbText');
+        o.innerText = o.innerText === "ရှူသွင်း" ? "ရှူထုတ်" : "ရှူသွင်း";
+    }, 2000);
+
+    function release() {
+        const box = document.getElementById('journal');
+        if(!box.value) return;
+        box.style.transition = "1.5s ease-in";
+        box.style.transform = "scale(0) rotate(20deg)";
+        box.style.opacity = "0";
+        setTimeout(() => {
+            box.value = ""; box.style.transform = "scale(1) rotate(0)"; box.style.opacity = "1";
+            alert("Zin Myo Khaing ရဲ့ စိတ်ညစ်စရာတွေ အကုန် လွင့်ပါသွားပါပြီ! ✨");
+        }, 1600);
+    }
+
+    let isPlaying = false;
+    function togglePlay() {
+        const audio = document.getElementById('bgm');
+        if(!isPlaying) { audio.play(); isPlaying = true; document.querySelector('.audio-toggle').innerText = "⏸️"; }
+        else { audio.pause(); isPlaying = false; document.querySelector('.audio-toggle').innerText = "🎵"; }
+    }
+</script>
+
+</body>
+</html>
